@@ -179,6 +179,20 @@ export const projects: Project[] = [
   },
 ];
 
+export const teamWork: { title: string; org: string; year?: string; glyph: GlyphName; text: string; tags: string[]; note: string; link?: { label: string; href: string } }[] = [
+  {
+    title: "HR Event Platform", org: "Micro Club USTHB", year: "2026", glyph: "calendar",
+    text: "The club's staff tool for running events, from registration to check-in. I built the events and phases backend, the email-sending screens and the API documentation, in a team of 8 contributors.",
+    tags: ["NestJS", "PostgreSQL", "TanStack", "Swagger"], note: "4 merged pull requests",
+    link: { label: "See my work", href: "https://github.com/MicroClub-USTHB/HR-Events/pulls?q=is%3Apr+author%3Aoussamatght" },
+  },
+  {
+    title: "External Relations Platform", org: "GDG Algiers", glyph: "people",
+    text: "An internal platform that helps the GDG Algiers team manage its partners and events. I helped build the front end.",
+    tags: ["Next.js", "TypeScript", "TanStack Query"], note: "Private repository",
+  },
+];
+
 export const moreWork = [
   {
     title: "NextLevel, an e-commerce platform", year: "2025", image: "/projects/nextlevel.webp", tags: ["Next.js", "Strapi", "Stripe"],
