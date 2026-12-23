@@ -11,7 +11,7 @@ import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
 import { Tiles } from "@/components/Tiles";
 import { Arrow, Button, Corners, Marquee, Spark, TextLink, Words } from "@/components/ui";
-import { CV_FR_PATH, CV_PATH, expertise, moreWork, nav, places, principles, profile, techA, techB } from "@/lib/data";
+import { CV_FR_PATH, CV_PATH, expertise, moreWork, nav, places, principles, profile, teamWork, techA, techB } from "@/lib/data";
 
 const mailto = `mailto:${profile.email}?subject=${encodeURIComponent("New project")}`;
 
@@ -139,6 +139,29 @@ export default function Home() {
         </section>
 
         <section id="journey"><h2 className="sr">My journey</h2><Journey /></section>
+
+        <section className="more team wrap">
+          <h2 className="display sm" data-reveal><span className="ln">Built with <span className="px">teams</span></span></h2>
+          <ul>
+            {teamWork.map((t) => (
+              <li key={t.title}>
+                <div className="more-img"><Glyph name={t.glyph} size={110} gap={0.14} /></div>
+                <div className="more-body">
+                  <span className="mono dim">{t.org}{t.year && `, ${t.year}`}</span>
+                  <h3>{t.title}</h3>
+                  <p>{t.text}</p>
+                  <div>
+                    <ul className="tags">{t.tags.map((x) => <li key={x}>{x}</li>)}</ul>
+                    <span className="team-end">
+                      <span className="mono dim">{t.note}</span>
+                      {t.link && <TextLink href={t.link.href} className="cover"><Arrow /> {t.link.label}<span className="sr"> on {t.title}</span></TextLink>}
+                    </span>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="more wrap">
           <h2 className="display sm" data-reveal><span className="ln">More things I&apos;ve made</span></h2>
